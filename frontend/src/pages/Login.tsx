@@ -17,6 +17,7 @@ export function Login() {
                 event.preventDefault();
                 const formData = new FormData(event.currentTarget);
                 setLoading(true);
+                setError(null);
                 const email = formData.get("email")?.toString().trim();
                 const password = formData.get("password")?.toString();
                 if (!email || !password || !password.trim()) {
@@ -28,13 +29,13 @@ export function Login() {
                 try {
                     await login({ email: email, password: password });
                     navigate("/auth/me");
-                } catch (error) {
-                    if (error instanceof ApiError) {
-                        setError(error.message);
+                } catch (err) {
+                    if (err instanceof ApiError) {
+                        setError(err.message);
                     }
                     else {
                         setError("Something went wrong. Please try again.");
-                        console.error(error);
+                        console.error(err);
                     }
                 } finally {
                     setLoading(false);
@@ -55,5 +56,5 @@ export function Login() {
                 navigate("/auth/register")
             }}>Doesn't Have an Account? Register Now!</button>
         </div>
-    </div>
+    </div >
 }
