@@ -25,7 +25,7 @@ export function Home() {
     if (loading)
         return <div className="text-center text-gray-500 py-8">Loading...</div>
     if (error)
-        return <div className="text-red-600 text-center py-8">{error}</div>
+        return <div className="text-center text-red-600 py-8">{error}</div>
     if (posts.length === 0)
         return <div className="text-center text-gray-500 py-8">No posts yet.</div>
 
