@@ -5,6 +5,7 @@ import { Me } from "./pages/Me";
 import { Register } from "./pages/Register";
 import { Layout } from "./components/Layout";
 import { RequireAuth } from "./components/RequireAuth";
+import { NotFound } from "./pages/NotFound";
 export function App() {
   return (
     <Routes>
@@ -15,6 +16,7 @@ export function App() {
         <Route element={<RequireAuth />}>
           <Route path="/auth/me" element={<Me />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
