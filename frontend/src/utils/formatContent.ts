@@ -1,7 +1,9 @@
-export function formatContent(content : string): string{
-    console.log(content);
-    if (content.length > 100){
-        return content.slice(0,100) + "..."
+export function formatContent(content: string | null): string {
+    if (content === null) {
+        return "";
     }
-    return content
+    if (content.length > 100) {
+        return content.slice(0, 100) + "...";
+    }
+    return content;
 }
