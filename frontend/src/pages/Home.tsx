@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getFeed } from "../api/posts";
 import type { Post } from "../types";
-import "./Home.css";
 import { PostCard } from "../components/PostCard";
 
 export function Home() {
@@ -24,16 +23,16 @@ export function Home() {
     }, []);
 
     if (loading)
-        return <div className="home-status">Loading...</div>
+        return <div className="text-center text-gray-500 py-8">Loading...</div>
     if (error)
-        return <div className="home-status home-error">{error}</div>
+        return <div className="text-red-600">{error}</div>
     if (posts.length === 0)
-        return <div className="home-status">No posts yet.</div>
+        return <div className="text-center text-gray-500 py-8">No posts yet.</div>
 
-    return <div className="home-page">
+    return <div>
         <title>Home Page</title>
         {posts.map((post) =>
-            <PostCard post={post} />
+            <PostCard post={post} key={post.id} />
         )}
     </div>
 
