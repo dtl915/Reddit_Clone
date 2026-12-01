@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { getFeed } from "../api/posts";
-import { formatDate } from "../utils/formatDate";
-import { formatContent } from "../utils/formatContent"
 import type { Post } from "../types";
 import "./Home.css";
+import { PostCard } from "../components/PostCard";
 
 export function Home() {
     const [posts, setPosts] = useState<Post[]>([]);
@@ -15,8 +14,8 @@ export function Home() {
             try {
                 const data = await getFeed();
                 setPosts(data);
-            } catch (error) {
-                setError(error instanceof Error ? error.message : "Unknown Error");
+            } catch (err) {
+                setError(err instanceof Error ? err.message : "Unknown Error");
             } finally {
                 setLoading(false)
             }
@@ -31,20 +30,10 @@ export function Home() {
     if (posts.length === 0)
         return <div className="home-status">No posts yet.</div>
 
-    /*
-    TODO: HTML element of title and author is to be changed into links
-     */
     return <div className="home-page">
         <title>Home Page</title>
         {posts.map((post) =>
-            <div key={post.id} className="post-card">
-                <div className="post-title">{post.title}</div>
-                <div className="post-meta">
-                    <span className="post-author">{post.author}</span>
-                    <span>{formatDate(post.created_at)}</span>
-                </div>
-                <div className="post-content">{formatContent(post.content)}</div>
-            </div>
+            <PostCard post={post} />
         )}
     </div>
 
