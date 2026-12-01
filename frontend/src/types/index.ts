@@ -40,7 +40,7 @@ export interface Post {
     community_id: number;
     author_id: number;
     title: string;
-    content: string;
+    content: string | null;
     score: number;
     created_at: string;
     community: string;
