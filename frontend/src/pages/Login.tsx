@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom";
+import { replace, useLocation, useNavigate } from "react-router-dom";
 import "./Login.css";
 import { useAuth } from "../auth/useAuth";
 import { ApiError } from "../api/client";
@@ -9,6 +9,8 @@ export function Login() {
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
     const { login } = useAuth();
+    const location = useLocation();
+    const redirectTo = typeof location.state?.from === "string" ? location.state.from : "/auth/me";
     return <div className="auth-page">
         <title>Login</title>
         <div className="auth-card">
@@ -28,7 +30,7 @@ export function Login() {
 
                 try {
                     await login({ email: email, password: password });
-                    navigate("/auth/me");
+                    navigate(redirectTo, { replace: true });
                 } catch (err) {
                     if (err instanceof ApiError) {
                         setError(err.message);
@@ -53,7 +55,7 @@ export function Login() {
                 <button type="submit" disabled={loading} className="auth-submit">{loading ? "Loading..." : "Login"}</button>
             </form>
             <button className="auth-switch" onClick={() => {
-                navigate("/auth/register")
+                navigate(redirectTo, { replace: true })
             }}>Doesn't Have an Account? Register Now!</button>
         </div>
     </div >
