@@ -36,9 +36,7 @@ export function CommentList({ comments }: { comments: Comment[] }) {
     }
 
     return <div>
-        {rootComments.map((comment) => <div>
-            <CommentCard comment={comment} />
-        </div>)}
+        {rootComments.map((comment) => constructCommentList(comment.id))}
     </div>
 
 }
