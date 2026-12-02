@@ -27,19 +27,19 @@ export function CommentList({ comments }: { comments: Comment[] }) {
         if (!currComment) {
             throw new Error("comment doesn't exist");
         }
-        const list = [currComment];
+        let list = [currComment];
         const children = commentTree.get(currId);
         if (children !== undefined) {
             for (const comment of children) {
-                list.concat(constructCommentList(comment));
+                list = list.concat(constructCommentList(comment));
             }
         }
         return list;
     }
 
-    const commentList: Comment[] = [];
+    let commentList: Comment[] = [];
     for (const comment of rootComments) {
-        commentList.concat(constructCommentList(comment.id));
+        commentList = commentList.concat(constructCommentList(comment.id));
     }
 
     return <div>
