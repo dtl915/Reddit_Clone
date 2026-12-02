@@ -8,12 +8,13 @@ export function PostDetail({ postId }: { postId: number }) {
     if (loading) {
         return <div>Loading...</div>;
     }
-    if (error) {
-        return <div>Something Went Wrong...</div>;
-    }
     if (notFound || post == null || comments == null) {
         return <NotFound />;
     }
+    if (error) {
+        return <div>Something Went Wrong...</div>;
+    }
+
     return <div>
         <PostCard post={post} />
         <CommentList comments={comments} />
