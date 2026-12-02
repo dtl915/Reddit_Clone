@@ -25,7 +25,7 @@ class Comment(db.Model):
     content = db.Column(db.Text, nullable=False)
     score = db.Column(db.Integer, default=0, nullable=False)
     created_at = db.Column(
-        db.DateTime, default=datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
     author = db.relationship("User")
 

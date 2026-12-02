@@ -15,7 +15,7 @@ class PostVote(db.Model):
     post_id = db.Column(db.Integer, db.ForeignKey("posts.id"), primary_key=True)
     value = db.Column(db.Integer, nullable=False)
     voted_at = db.Column(
-        db.DateTime, default=datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
 
     def delete_cascade(self):
@@ -36,7 +36,7 @@ class CommentVote(db.Model):
     comment_id = db.Column(db.Integer, db.ForeignKey("comments.id"), primary_key=True)
     value = db.Column(db.Integer, nullable=False)
     voted_at = db.Column(
-        db.DateTime, default=datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
 
     def delete_cascade(self):

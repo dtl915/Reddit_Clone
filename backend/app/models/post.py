@@ -28,7 +28,7 @@ class Post(db.Model):
     content = db.Column(db.Text)
     score = db.Column(db.Integer, default=0, nullable=False)
     created_at = db.Column(
-        db.DateTime, default=datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
     community = db.relationship("Community")
     author = db.relationship("User")
