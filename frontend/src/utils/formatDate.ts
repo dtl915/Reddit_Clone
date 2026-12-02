@@ -1,4 +1,4 @@
-function parseUtc(isoString: string): Date {
+export function parseUtc(isoString: string): Date {
     const hasTZ = /[Zz]|[+-]\d\d:\d\d$/.test(isoString);
     return new Date(hasTZ ? isoString : isoString + "Z");
 }
