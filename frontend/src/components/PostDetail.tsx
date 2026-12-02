@@ -29,7 +29,7 @@ export function PostDetail({ postId }: { postId: number }) {
             {post.content && <div className="text-sm text-gray-700 mt-1 whitespace-pre-line">{post.content}</div>}
             <div className="text-xs text-gray-500 mt-2">{post.score} points</div>
         </div>
-        <h2 className="mt-6 mb-2 font-semibold">Comments:</h2>
+        <h2 className="mt-6 mb-2 font-semibold">Comments</h2>
         {comments === null || comments.length === 0 ? <div className="text-sm text-gray-500">No Comments Yet.</div> : <CommentList comments={comments} />}
     </div>
 }
