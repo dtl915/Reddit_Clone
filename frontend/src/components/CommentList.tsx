@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import type { Comment } from "../types";
 import { parseUtc } from "../utils/formatDate";
 import { CommentCard } from "./CommentCard";
@@ -22,28 +23,20 @@ export function CommentList({ comments }: { comments: Comment[] }) {
         return parseUtc(comment1.created_at).getTime() - parseUtc(comment2.created_at).getTime();
     })
 
-    const constructCommentList = (currId: number): Comment[] => {
+    const constructCommentList = (currId: number): JSX.Element => {
         const currComment = commentDict.get(currId);
         if (!currComment) {
             throw new Error("comment doesn't exist");
         }
-        let list = [currComment];
         const children = commentTree.get(currId);
-        if (children !== undefined) {
-            for (const comment of children) {
-                list = list.concat(constructCommentList(comment));
-            }
-        }
-        return list;
-    }
-
-    let commentList: Comment[] = [];
-    for (const comment of rootComments) {
-        commentList = commentList.concat(constructCommentList(comment.id));
+        return <div>
+            <CommentCard comment={currComment} />
+            {children === undefined ? null : <div>{children.map((id) => constructCommentList(id))}</div>}
+        </div>;
     }
 
     return <div>
-        {commentList.map((comment) => <div>
+        {rootComments.map((comment) => <div>
             <CommentCard comment={comment} />
         </div>)}
     </div>
