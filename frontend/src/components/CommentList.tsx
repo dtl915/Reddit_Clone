@@ -29,9 +29,9 @@ export function CommentList({ comments }: { comments: Comment[] }) {
             throw new Error("comment doesn't exist");
         }
         const children = commentTree.get(currId);
-        return <div>
+        return <div key={currId}>
             <CommentCard comment={currComment} />
-            {children === undefined ? null : <div>{children.map((id) => constructCommentList(id))}</div>}
+            {children === undefined ? null : <div className="ml-4 border-l pl-3">{children.map((id) => constructCommentList(id))}</div>}
         </div>;
     }
 
