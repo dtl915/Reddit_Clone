@@ -8,11 +8,14 @@ export function PostDetail({ postId }: { postId: number }) {
     if (loading) {
         return <div>Loading...</div>;
     }
-    if (notFound || post == null || comments == null) {
+    if (notFound) {
         return <NotFound />;
     }
     if (error) {
         return <div>Something Went Wrong...</div>;
+    }
+    if (!post || !comments) {
+        return null;
     }
 
     return <div>
