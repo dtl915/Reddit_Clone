@@ -1,9 +1,11 @@
 import pytest
+import time
 from flask.testing import FlaskClient
 from flask import Flask
 from app import db
 from app.models import User
 from sqlalchemy import text
+from typing import Callable
 
 MISSING = object()
 
@@ -23,6 +25,17 @@ def test_register_successed(client: FlaskClient):
     assert data["username"] == username and data["email"] == email
     assert "id" in data
     assert "password" not in data and "password_hash" not in data
+
+
+def test_created_at_default(app: Flask, make_user: Callable):
+    user1 = make_user("test1")
+    time.sleep(0.05)
+    user2 = make_user("test2")
+    with app.app_context():
+        user1_data = db.session.get(User, user1["id"])
+        user2_data = db.session.get(User, user2["id"])
+        assert user1_data is not None and user2_data is not None
+        assert user1_data.created_at != user2_data.created_at
 
 
 @pytest.mark.parametrize("field", ["username", "email", "password"])

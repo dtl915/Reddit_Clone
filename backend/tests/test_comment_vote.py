@@ -1,3 +1,4 @@
+import time
 import pytest
 from flask.testing import FlaskClient
 from app import db
@@ -137,3 +138,18 @@ def test_comment_new_vote_with_0_val(
 def test_vote_with_nonexistent_comment(client: FlaskClient, user: dict):
     response = vote(client, user, 9999, 1)
     assert response.status_code == 404
+
+
+def test_voted_at_default(
+    app: Flask, client: FlaskClient, comment: dict, make_user: Callable[[str], dict]
+):
+    voters = [make_user("voter1"), make_user("voter2")]
+    for voter in voters:
+        assert vote(client, voter, comment["id"], 1).status_code == 201
+        time.sleep(0.05)
+
+    with app.app_context():
+        vote1 = db.session.get(CommentVote, (voters[0]["id"], comment["id"]))
+        vote2 = db.session.get(CommentVote, (voters[1]["id"], comment["id"]))
+        assert vote1 is not None and vote2 is not None
+        assert vote1.voted_at != vote2.voted_at

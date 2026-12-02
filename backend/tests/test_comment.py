@@ -1,3 +1,4 @@
+import time
 from typing import Any, Callable
 import pytest
 from flask import Flask
@@ -257,3 +258,14 @@ def test_delete_comment_with_wrong_header(
         unchanged_comment = db.session.get(Comment, comment["id"])
         assert unchanged_comment is not None
         assert unchanged_comment.content == comment["content"]
+
+
+def test_created_at_default(app: Flask, user: dict, post: dict, make_comment: Callable):
+    comment1 = make_comment(post["id"], None, user["headers"])
+    time.sleep(0.05)
+    comment2 = make_comment(post["id"], None, user["headers"])
+    with app.app_context():
+        comment1_data = db.session.get(Comment, comment1["id"])
+        comment2_data = db.session.get(Comment, comment2["id"])
+        assert comment1_data is not None and comment2_data is not None
+        assert comment1_data.created_at != comment2_data.created_at
