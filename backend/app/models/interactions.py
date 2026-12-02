@@ -16,7 +16,7 @@ class ViewHistory(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     post_id = db.Column(db.Integer, db.ForeignKey("posts.id"), nullable=False)
     viewed_at = db.Column(
-        db.DateTime, default=datetime.now(timezone.utc), nullable=False
+        db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
 
 
@@ -31,7 +31,7 @@ class SavedPost(db.Model):
 
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), primary_key=True)
     post_id = db.Column(db.Integer, db.ForeignKey("posts.id"), primary_key=True)
-    saved_at = db.Column(db.DateTime, default=datetime.now, nullable=False)
+    saved_at = db.Column(db.DateTime, default=lambda: datetime.now, nullable=False)
 
 
 class HiddenPost(db.Model):
@@ -45,4 +45,4 @@ class HiddenPost(db.Model):
 
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), primary_key=True)
     post_id = db.Column(db.Integer, db.ForeignKey("posts.id"), primary_key=True)
-    hidden_at = db.Column(db.DateTime, default=datetime.now, nullable=False)
+    hidden_at = db.Column(db.DateTime, default=lambda: datetime.now, nullable=False)
