@@ -1,3 +1,4 @@
+import time
 import pytest
 from flask.testing import FlaskClient
 from app import db
@@ -215,3 +216,16 @@ def test_delete_post_with_wrong_user(
 
     get_response = client.get(f"/posts/{post['id']}")
     assert get_response.status_code == 200
+
+
+def test_created_at_default(
+    app: Flask, community: dict, user: dict, make_post: Callable
+):
+    post1 = make_post(community["id"], user["headers"])
+    time.sleep(0.05)
+    post2 = make_post(community["id"], user["headers"])
+    with app.app_context():
+        post1_data = db.session.get(Post, post1["id"])
+        post2_data = db.session.get(Post, post2["id"])
+        assert post1_data is not None and post2_data is not None
+        assert post1_data.created_at != post2_data.created_at

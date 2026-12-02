@@ -1,3 +1,4 @@
+import time
 import pytest
 from flask.testing import FlaskClient
 from app import db
@@ -137,3 +138,18 @@ def test_vote_with_no_token(client: FlaskClient, post: dict):
 def test_vote_with_nonexistent_post(client: FlaskClient, user: dict):
     response = vote(client, user, 9999, 1)
     assert response.status_code == 404
+
+
+def test_voted_at_default(
+    app: Flask, client: FlaskClient, post: dict, make_user: Callable[[str], dict]
+):
+    voters = [make_user("voter1"), make_user("voter2")]
+    for voter in voters:
+        assert vote(client, voter, post["id"], 1).status_code == 201
+        time.sleep(0.05)
+
+    with app.app_context():
+        vote1 = db.session.get(PostVote, (voters[0]["id"], post["id"]))
+        vote2 = db.session.get(PostVote, (voters[1]["id"], post["id"]))
+        assert vote1 is not None and vote2 is not None
+        assert vote1.voted_at != vote2.voted_at

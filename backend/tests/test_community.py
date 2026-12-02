@@ -1,3 +1,4 @@
+import time
 import pytest
 from flask.testing import FlaskClient
 from flask import Flask
@@ -206,3 +207,22 @@ def test_actions_on_missing_header(
     with app.app_context():
         communities = db.session.query(Community).all()
         assert len(communities) == 1
+
+
+def test_created_at_default(app: Flask, client: FlaskClient, user: dict):
+    ids = []
+    for name in ["community1", "community2"]:
+        response = client.post(
+            "/communities/",
+            headers=user["headers"],
+            json={"name": name, "description": "test"},
+        )
+        assert response.status_code == 201
+        ids.append(response.get_json()["id"])
+        time.sleep(0.05)
+
+    with app.app_context():
+        community1 = db.session.get(Community, ids[0])
+        community2 = db.session.get(Community, ids[1])
+        assert community1 is not None and community2 is not None
+        assert community1.created_at != community2.created_at
