@@ -1,4 +1,5 @@
 import time
+from datetime import datetime, timezone, timedelta
 from typing import Any, Callable
 import pytest
 from flask import Flask
@@ -44,6 +45,20 @@ def test_create_comment_and_parent(
         assert comment2.post_id == post["id"]
         assert comment1.content == "test-comment"
         assert comment2.content == "test-comment-2"
+
+
+def test_comment_created_at(app: Flask, user: dict, post: dict, make_comment: Callable):
+    comment = make_comment(
+        post["id"],
+        None,
+        user["headers"],
+    )
+    with app.app_context():
+        created_comment = db.session.get(Comment, comment["id"])
+        assert created_comment is not None
+        created_at = created_comment.created_at
+        assert created_at.tzinfo is not None
+        assert abs(datetime.now(timezone.utc) - created_at) < timedelta(minutes=1)
 
 
 @pytest.mark.parametrize("fields", ["post_id", "content"])
