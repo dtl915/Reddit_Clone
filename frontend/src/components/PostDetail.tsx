@@ -3,7 +3,7 @@ import { NotFound } from "../pages/NotFound";
 import { CommentList } from "../components/CommentList";
 import { formatDate } from "../utils/formatDate";
 export function PostDetail({ postId }: { postId: number }) {
-    const { post, comments, loading, error, notFound } = usePost(postId);
+    const { post, comments, loading, error, notFound, addComment } = usePost(postId);
 
     if (loading) {
         return <div className="text-center text-gray-500 py-8">Loading...</div>;
@@ -30,6 +30,6 @@ export function PostDetail({ postId }: { postId: number }) {
             <div className="text-xs text-gray-500 mt-2">{post.score} points</div>
         </div>
         <h2 className="mt-6 mb-2 font-semibold">Comments</h2>
-        {comments === null || comments.length === 0 ? <div className="text-sm text-gray-500">No Comments Yet.</div> : <CommentList comments={comments} />}
+        {comments === null || comments.length === 0 ? <div className="text-sm text-gray-500">No Comments Yet.</div> : <CommentList comments={comments} addComment={addComment} />}
     </div>
 }

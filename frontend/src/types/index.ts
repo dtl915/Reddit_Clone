@@ -5,7 +5,6 @@ export interface User {
 }
 
 export interface LoginRequest {
-
     email: string;
     password: string;
 }
@@ -14,6 +13,12 @@ export interface RegisterRequest {
     username: string;
     email: string;
     password: string;
+}
+
+export interface CreateCommentRequest {
+    parent_id: number | null;
+    post_id: number;
+    content: string;
 }
 
 export interface CurrentUser {
