@@ -1,8 +1,12 @@
 import type { JSX } from "react";
 import type { Comment } from "../types";
 import { parseUtc } from "../utils/formatDate";
-import { CommentCard } from "./CommentCard";
-export function CommentList({ comments }: { comments: Comment[] }) {
+import { CommentNode } from "./CommentNode";
+interface CommentListProp {
+    comments: Comment[];
+    addComment: (comment: Comment) => void;
+}
+export function CommentList({ comments, addComment }: CommentListProp) {
     const commentTree = new Map<number, number[]>();
     const commentDict = new Map<number, Comment>();
     const rootComments: Comment[] = [];
@@ -30,7 +34,7 @@ export function CommentList({ comments }: { comments: Comment[] }) {
         }
         const children = commentTree.get(currId);
         return <div key={currId}>
-            <CommentCard comment={currComment} />
+            <CommentNode comment={currComment} addComment={addComment} />
             {children === undefined ? null : <div className="ml-4 border-l pl-3">{children.map((id) => constructCommentList(id))}</div>}
         </div>;
     }
