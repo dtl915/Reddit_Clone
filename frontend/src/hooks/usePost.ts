@@ -2,7 +2,6 @@ import { getComments, getPost } from "../api/posts";
 import { useEffect, useState } from "react";
 import type { Post, Comment } from "../types";
 import { ApiError } from "../api/client";
-import { createComment } from "../api/comments";
 
 export function usePost(postId: number) {
 
