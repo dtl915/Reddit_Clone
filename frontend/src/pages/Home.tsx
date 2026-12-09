@@ -32,8 +32,8 @@ export function Home() {
     return <div>
         <title>Home Page</title>
         {posts.map((post) =>
-            <div className="flex flex-col gap-3">
-                <PostCard post={post} key={post.id} />
+            <div className="flex flex-col gap-3" key={post.id} >
+                <PostCard post={post} />
             </div>
         )}
     </div>
