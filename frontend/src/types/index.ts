@@ -21,6 +21,12 @@ export interface CreateCommentRequest {
     content: string;
 }
 
+export interface CreatePostRequest {
+    community_id: number;
+    title: string;
+    content: string | null;
+}
+
 export interface CurrentUser {
     id: number;
     email: string;
