@@ -22,6 +22,22 @@ export function setUnauthorizedHandler(handler: (() => void) | null) {
     onUnauthorized = handler;
 }
 
+/**
+ * Sends a request to the API and returns the parsed JSON response.
+ *
+ * The request is sent to `API_URL + path`. A 60-second timeout is applied,
+ * and any `signal` passed in options is combined with it so either can abort the request.
+ *
+ * @param path - API path appended to the base URL, e.g. `"/posts"`.
+ * @param options - Standard `RequestInit` options, plus:
+ *   - `hasAuth` - when `true` and a token is stored, sends it as a `Bearer` token in the `Authorization` header.
+ *     A JSON `Content-Type` is set automatically when a body is present and no `Content-Type` is given.
+ * @returns The parsed JSON body as `T`, or `undefined` for a 204 No Content response.
+ * @throws {ApiError} With status `0` if the server could not be reached (network error or timeout).
+ * @throws {ApiError} With the HTTP status code if the response is not ok. The message is the
+ *   response's `error` field when present, otherwise the status text. If the response was 401
+ *   on an authenticated request, the unauthorized handler set by `setUnauthorizedHandler` is called first.
+ */
 export async function apiFetch<T>(path: string, options?: RequestInit & { hasAuth?: boolean }): Promise<T> {
 
     const { hasAuth, ...init } = options ?? {};
