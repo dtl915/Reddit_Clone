@@ -7,6 +7,7 @@ import { Layout } from "./components/Layout";
 import { RequireAuth } from "./components/RequireAuth";
 import { NotFound } from "./pages/NotFound";
 import { PostPage } from "./pages/PostPage";
+import { CreatePost } from "./pages/CreatePost";
 export function App() {
   return (
     <Routes>
@@ -16,6 +17,7 @@ export function App() {
         <Route path="/auth/register" element={<Register />} />
         <Route element={<RequireAuth />}>
           <Route path="/auth/me" element={<Me />} />
+          <Route path="/submit/post" element={<CreatePost />} />
         </Route>
         <Route path="/posts/:id" element={<PostPage />} />
         <Route path="*" element={<NotFound />} />
