@@ -5,7 +5,7 @@ import { createPost } from "../api/posts";
 import { ApiError } from "../api/client";
 
 interface CreatePostFormProp {
-    communities: Community[];
+    communities: Community[] | null;
 }
 
 export function CreatePostForm({ communities }: CreatePostFormProp) {
@@ -79,7 +79,7 @@ export function CreatePostForm({ communities }: CreatePostFormProp) {
 }
 
 function CommunityDropDown({ communities }: CreatePostFormProp) {
-    if (communities.length === 0)
+    if (communities === null || communities.length === 0)
         return <p>No Communities Yet</p>
     return <select id="communities" name="communities" defaultValue="" className="w-full border rounded p-2 text-sm bg-white">
         <option value="" disabled>Choose a Community</option>
