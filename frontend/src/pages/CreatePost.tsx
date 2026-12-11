@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../auth/useAuth";
 import type { Community } from "../types";
 import { getCommunities } from "../api/communities";
 import { ApiError } from "../api/client";
@@ -8,11 +7,10 @@ import { CreatePostForm } from "../components/CreatePostForm";
 export function CreatePost() {
     const [communities, setCommunities] = useState<Community[] | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [loading, setLoading] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const load = async () => {
-            setLoading(true);
             try {
                 const result = await getCommunities();
                 setCommunities(result);
