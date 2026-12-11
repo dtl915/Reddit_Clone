@@ -18,23 +18,22 @@ export function CreatePostForm({ communities }: CreatePostFormProp) {
     return <form className="border rounded p-4 flex flex-col gap-4" onSubmit={async (event) => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
-        setPosting(true);
         setError(null);
         const community_id = Number(formData.get("communities"));
         const title = formData.get("title")?.toString();
         const content = formData.get("content")?.toString();
 
         if (!community_id) {
-            setPosting(false);
             setError("field 'community' is missing");
             return;
         }
 
         if (!title?.trim()) {
-            setPosting(false);
             setError("field 'title' is missing");
             return;
         }
+
+        setPosting(true);
 
         try {
             const post = await createPost({
@@ -62,11 +61,11 @@ export function CreatePostForm({ communities }: CreatePostFormProp) {
         </div>
         <div className="flex flex-col gap-1">
             <label htmlFor="content" className="text-sm font-medium">Content (Optional)</label>
-            <textarea className="w-full border rounded p-2 text-sm" aria-label="Comment" name="content" rows={6} />
+            <textarea className="w-full border rounded p-2 text-sm" id="content" name="content" rows={6} />
         </div>
         {error && <div className="text-sm text-red-600">{error}</div>}
         <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => navigate(redirectTo)} className="px-4 py-2 text-sm rounded border hover:bg-gray-100">
+            <button type="button" disabled={posting} onClick={() => navigate(redirectTo)} className="px-4 py-2 text-sm rounded border hover:bg-gray-100">
                 Cancel
             </button>
             <button type="submit" disabled={posting}

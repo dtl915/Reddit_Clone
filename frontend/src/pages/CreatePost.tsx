@@ -14,7 +14,7 @@ export function CreatePost() {
             try {
                 const result = await getCommunities();
                 setCommunities(result);
-                console.log(result)
+                (result)
             } catch (err) {
                 if (err instanceof ApiError) {
                     setError(err.message);
@@ -29,14 +29,8 @@ export function CreatePost() {
         load();
     }, [])
 
-    if (error) {
-        return <div>{error}</div>;
-    }
-
-    if (loading) {
-        return <div> Loading... </div>
-    }
-
+    if (loading) return <div className="text-center text-gray-500 py-8">Loading…</div>;
+    if (error) return <div className="text-center text-red-600 py-8">{error}</div>;
     return <div>
         <title>Create a Post</title>
         <CreatePostForm communities={communities} />
