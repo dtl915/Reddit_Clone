@@ -14,7 +14,6 @@ export function CreatePost() {
             try {
                 const result = await getCommunities();
                 setCommunities(result);
-                (result)
             } catch (err) {
                 if (err instanceof ApiError) {
                     setError(err.message);
