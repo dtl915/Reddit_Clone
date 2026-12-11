@@ -29,12 +29,12 @@ export function Home() {
     if (posts.length === 0)
         return <div className="text-center text-gray-500 py-8">No posts yet.</div>
 
-    return <div>
+    return <div className="flex flex-col gap-3">
         <title>Home Page</title>
         {posts.map((post) =>
-            <div className="flex flex-col gap-3" key={post.id} >
-                <PostCard post={post} />
-            </div>
+
+            <PostCard post={post} key={post.id} />
+
         )}
     </div>
 
